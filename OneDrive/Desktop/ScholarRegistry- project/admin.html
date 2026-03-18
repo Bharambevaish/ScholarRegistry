@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ScholarRegistry SaaS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <div class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo" style="width: 35px; height: 35px; font-size: 16px;">स्</div>
+                <span>ScholarRegistry Admin</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> Participants</a></li>
+                <li><a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Settings</a></li>
+                <li style="margin-top: auto;"><a href="index.html" style="color: #ef4444;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Log Out</a></li>
+            </ul>
+        </div>
+        
+        <div class="admin-content">
+            <div class="admin-header">
+                <div>
+                    <h2 style="font-size: 24px; font-weight: 600; margin-bottom: 5px;">Participants Directory</h2>
+                    <p style="color: var(--text-secondary); font-size: 14px;">Manage all registered platform users</p>
+                </div>
+            </div>
+            
+            <div class="users-grid" id="usersGrid">
+                <div style="text-align: center; width: 100%; color: var(--text-secondary);">Scanning database...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getInitials(name) {
+            return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'U';
+        }
+
+        async function fetchUsers() {
+            try {
+                const res = await fetch('/api/users');
+                const users = await res.json();
+                
+                const grid = document.getElementById('usersGrid');
+                grid.innerHTML = '';
+                
+                if (users.length === 0) {
+                    grid.innerHTML = '<div style="text-align: center; width: 100%; color: var(--text-secondary);">No participants registered yet.</div>';
+                    return;
+                }
+                
+                users.forEach(u => {
+                    const card = document.createElement('div');
+                    card.className = 'user-card';
+                    card.innerHTML = `
+                        <div class="user-avatar">${getInitials(u.fullname)}</div>
+                        <h3>${u.fullname}</h3>
+                        <p class="email">${u.email}</p>
+                        
+                        <div class="user-details">
+                            <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 10px 0;">
+                            <p><strong>Contact:</strong> ${u.contact}</p>
+                            <p><strong>Age:</strong> ${u.age}</p>
+                            <p><strong>ID:</strong> #${Math.floor(Math.random() * 9000) + 1000}</p>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (err) {
+                console.error(err);
+                document.getElementById('usersGrid').innerHTML = '<div style="text-align: center; color: #ef4444;">Failed to load users. Connection error.</div>';
+            }
+        }
+        
+        fetchUsers();
+    </script>
+</body>
+</html>
