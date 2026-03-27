@@ -9,10 +9,18 @@ app.use(express.json());
 app.use(express.static(__dirname));
 
 const usersFile = path.join(__dirname, 'users.json');
+const testResultsFile = path.join(__dirname, 'test_results.json');
+const feedbackFile = path.join(__dirname, 'feedback.json');
 
-// Ensure users.json exists
+// Ensure json files exist
 if (!fs.existsSync(usersFile)) {
     fs.writeFileSync(usersFile, JSON.stringify([]));
+}
+if (!fs.existsSync(testResultsFile)) {
+    fs.writeFileSync(testResultsFile, JSON.stringify([]));
+}
+if (!fs.existsSync(feedbackFile)) {
+    fs.writeFileSync(feedbackFile, JSON.stringify([]));
 }
 
 // Helper to read users
@@ -55,6 +63,34 @@ app.post('/api/login', (req, res) => {
         res.status(200).json({ success: true, message: 'Login successful' });
     } else {
         res.status(401).json({ message: 'Invalid email or password' });
+    }
+});
+
+// Endpoint: Submit Test Results
+app.post('/api/submit-test', (req, res) => {
+    try {
+        const data = fs.readFileSync(testResultsFile, 'utf8');
+        const results = JSON.parse(data);
+        results.push(req.body);
+        fs.writeFileSync(testResultsFile, JSON.stringify(results, null, 2));
+        res.status(200).json({ success: true, message: 'Test submitted successfully' });
+    } catch(err) {
+        console.error(err);
+        res.status(500).json({ message: 'Internal server error' });
+    }
+});
+
+// Endpoint: Submit Platform Feedback
+app.post('/api/submit-feedback', (req, res) => {
+    try {
+        const data = fs.readFileSync(feedbackFile, 'utf8');
+        const feedbackList = JSON.parse(data);
+        feedbackList.push(req.body);
+        fs.writeFileSync(feedbackFile, JSON.stringify(feedbackList, null, 2));
+        res.status(200).json({ success: true, message: 'Feedback submitted successfully' });
+    } catch(err) {
+        console.error(err);
+        res.status(500).json({ message: 'Internal server error' });
     }
 });
 

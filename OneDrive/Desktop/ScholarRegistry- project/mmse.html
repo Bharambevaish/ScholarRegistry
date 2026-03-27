@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MMSE Assessment - ScholarRegistry SaaS</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: var(--bg-dark); color: var(--text-primary); }
+        .navbar.light-nav { background: var(--bg-card); border-bottom: 1px solid var(--glass-border); padding: 15px 40px;}
+        .navbar.light-nav .nav-logo { color: var(--text-primary); }
+        .test-container { max-width: 900px; margin: 40px auto; position: relative; }
+        
+        .header-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .page-main-title { font-size: 22px; font-weight: 700; color: var(--text-primary); }
+        
+        .bilingual-toggle { background: transparent; border: 1px solid var(--accent-color); color: var(--accent-color); padding: 6px 12px; font-size: 13px; border-radius: 4px; cursor: pointer; }
+        
+        .section-header { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 20px; }
+        
+        .test-section { display: none; animation: fadeIn 0.3s ease; }
+        .test-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card { background: rgba(16, 30, 44, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 30px; margin-bottom: 25px; box-shadow: var(--glass-shadow); }
+        .card-title { font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+        .card-subtitle { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-row { display: flex; gap: 20px; margin-bottom: 20px; }
+        .grid-row > * { flex: 1; }
+
+        .form-control-light { width: 100%; padding: 12px; border: 1px solid var(--glass-border); border-radius: 6px; font-size: 14px; background: rgba(0,0,0,0.2); color: white; transition: border-color 0.2s; }
+        .form-control-light:focus { outline: none; border-color: var(--accent-color); }
+        .form-control-light::placeholder { color: var(--text-secondary); }
+
+        .btn-nav { padding: 10px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit;}
+        .btn-prev { background: transparent; border: 1px solid var(--glass-border); color: var(--text-secondary); }
+        .btn-next { background: var(--accent-color); border: none; color: white; float: right; }
+        .btn-next:hover { opacity: 0.9; }
+
+        .timer-box { text-align: center; padding: 40px; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px dashed var(--glass-border); }
+        .timer-words { font-size: 24px; font-weight: 600; color: var(--accent-color); margin-bottom: 15px; letter-spacing: 1px;}
+        .timer-countdown { font-size: 14px; color: var(--text-secondary); }
+
+        .radio-option-light { display: flex; align-items: center; gap: 10px; padding: 12px 15px; border: 1px solid var(--glass-border); border-radius: 6px; margin-bottom: 10px; font-size: 14px; cursor: pointer; background: rgba(0,0,0,0.2); color: var(--text-primary); transition: border-color 0.2s; }
+        .radio-option-light:hover { border-color: var(--accent-color); }
+        .radio-option-light input[type="radio"] { accent-color: var(--accent-color); width: 16px; height: 16px; }
+        
+        textarea.form-control-light { resize: vertical; min-height: 100px; }
+
+        .canvas-container { display: flex; gap: 20px; margin-top: 15px;}
+        .reference-box { width: 150px; text-align: center; }
+        .reference-box svg { border: 1px solid var(--glass-border); border-radius: 4px; padding: 10px; margin-bottom: 8px; background: rgba(0,0,0,0.2); }
+        .reference-box polygon { stroke: white; }
+        .reference-box p { font-size: 12px; color: var(--text-secondary); }
+        .drawing-area { flex: 1; border: 1px solid var(--glass-border); border-radius: 6px; overflow: hidden; position: relative; background: #e5e7eb; }
+        canvas { display: block; background: #e5e7eb; cursor: crosshair; width: 100%; height: 300px; }
+        
+        .clear-btn { display: block; margin: 15px auto 0; padding: 8px 16px; background: transparent; border: 1px solid var(--glass-border); color: white; border-radius: 4px; font-size: 12px; cursor: pointer;}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar light-nav">
+        <a href="dashboard.html" class="nav-logo">
+            <div style="width: 32px; height: 32px; background: linear-gradient(135deg, #4da1ff, var(--accent-color)); color: white; display: flex; justify-content: center; align-items: center; border-radius: 6px; font-size: 16px; margin-right: 10px;">स्</div>
+            <span>Smriti (स्मृति)</span>
+        </a>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <a href="dashboard.html" style="color: #6b7280; text-decoration: none; font-size: 14px;">Exit Assessment</a>
+        </div>
+    </nav>
+
+    <div class="test-container">
+        
+        <div class="header-section">
+            <div class="page-main-title">Mini-Mental State Examination (MMSE)</div>
+            
+        
+        <button class="bilingual-toggle" id="langToggle">Switch to Marathi</button>
+        </div>
+
+        <form id="mmseForm">
+
+            <!-- Section 1: Orientation -->
+            <div class="test-section active" id="section-1">
+                <div class="section-header">Orientation (10 points)</div>
+                
+                <div class="card">
+                    <div class="card-title">Time Orientation</div>
+                    <div class="card-subtitle">Please enter the current date and time details.</div>
+                    
+                    <div class="grid-2" style="margin-bottom: 20px;">
+                        <input type="text" name="time_year" class="form-control-light" placeholder="Year">
+                        <input type="text" name="time_season" class="form-control-light" placeholder="Season">
+                    </div>
+                    <div class="grid-2" style="margin-bottom: 20px;">
+                        <input type="text" name="time_date" class="form-control-light" placeholder="Date">
+                        <input type="text" name="time_day" class="form-control-light" placeholder="Day">
+                    </div>
+                    <div class="grid-2">
+                        <input type="text" name="time_month" class="form-control-light" placeholder="Month">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Place Orientation</div>
+                    <div class="card-subtitle">Where are we now?</div>
+                    
+                    <div class="grid-2" style="margin-bottom: 20px;">
+                        <input type="text" name="place_state" class="form-control-light" placeholder="State">
+                        <input type="text" name="place_county" class="form-control-light" placeholder="County">
+                    </div>
+                    <div class="grid-2" style="margin-bottom: 20px;">
+                        <input type="text" name="place_town" class="form-control-light" placeholder="Town">
+                        <input type="text" name="place_hospital" class="form-control-light" placeholder="Hospital/Building">
+                    </div>
+                    <div class="grid-2">
+                        <input type="text" name="place_floor" class="form-control-light" placeholder="Floor">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Registration -->
+            <div class="test-section" id="section-2">
+                <div class="section-header">Registration (3 points)</div>
+                
+                <div class="card">
+                    <div class="card-title">Immediate Registration</div>
+                    <div class="card-subtitle">Memorize the 3 words shown. You will have 5 seconds.</div>
+                    
+                    <div class="timer-box">
+                        <div class="timer-words">Apple • Penny • Table</div>
+                        <div class="timer-countdown" id="regTimer">Memorize these words. 5s</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Attention -->
+            <div class="test-section" id="section-3">
+                <div class="section-header">Attention and Calculation (5 points)</div>
+                
+                <div class="card">
+                    <div class="card-title">Attention Task (Choose One)</div>
+                    <div class="card-subtitle">Option A: Subtract 7 from 100, and then subtract 7 from that result, continuing 5 times. OR Option B: Spell the word WORLD backwards.</div>
+                    
+                    <div class="grid-2" style="margin-bottom: 15px;">
+                        <input type="text" name="attn_1" class="form-control-light" placeholder="100-7 (or Letter 1)">
+                        <input type="text" name="attn_2" class="form-control-light" placeholder="-7 (or Letter 2)">
+                    </div>
+                    <div class="grid-2" style="margin-bottom: 15px;">
+                        <input type="text" name="attn_3" class="form-control-light" placeholder="-7 (or Letter 3)">
+                        <input type="text" name="attn_4" class="form-control-light" placeholder="-7 (or Letter 4)">
+                    </div>
+                    <div class="grid-2">
+                        <input type="text" name="attn_5" class="form-control-light" placeholder="-7 (or Letter 5)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Recall -->
+            <div class="test-section" id="section-4">
+                <div class="section-header">Recall (3 points)</div>
+                
+                <div class="card">
+                    <div class="card-title">Delayed Recall</div>
+                    <div class="card-subtitle">What were the 3 objects asked to remember earlier?</div>
+                    
+                    <div class="grid-2" style="margin-bottom: 15px;">
+                        <input type="text" name="recall_1" class="form-control-light" placeholder="Object 1">
+                        <input type="text" name="recall_2" class="form-control-light" placeholder="Object 2">
+                    </div>
+                    <div class="grid-2">
+                        <input type="text" name="recall_3" class="form-control-light" placeholder="Object 3">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Language & Praxis -->
+            <div class="test-section" id="section-5">
+                <div class="section-header">Language and Praxis (9 points)</div>
+                
+                <div class="card">
+                    <div class="card-title">Naming</div>
+                    <div class="card-subtitle">Name the objects described or shown.</div>
+                    <div class="grid-2">
+                        <input type="text" name="lang_name_1" class="form-control-light" placeholder="Object 1 (Used for writing)">
+                        <input type="text" name="lang_name_2" class="form-control-light" placeholder="Object 2 (Used for telling time)">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Repetition</div>
+                    <div class="card-subtitle">Repeat the phrase exactly: 'No ifs, ands, or buts.'</div>
+                    <input type="text" name="lang_rep" class="form-control-light" placeholder="Type the phrase exactly">
+                </div>
+
+                <div class="card">
+                    <div class="card-title">3-Stage Command</div>
+                    <div class="card-subtitle">Select the correct order of actions: Take paper in right hand, fold in half, put on floor.</div>
+                    <label class="radio-option-light">
+                        <input type="radio" name="lang_cmd" value="opt1"> Take -> Fold -> Floor
+                    </label>
+                    <label class="radio-option-light">
+                        <input type="radio" name="lang_cmd" value="opt2"> Fold -> Take -> Floor
+                    </label>
+                    <label class="radio-option-light">
+                        <input type="radio" name="lang_cmd" value="opt3"> Floor -> Fold -> Take
+                    </label>
+                    <label class="radio-option-light">
+                        <input type="radio" name="lang_cmd" value="opt4"> Take -> Floor -> Fold
+                    </label>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Reading</div>
+                    <div class="card-subtitle">Read the instruction: 'CLOSE YOUR EYES'. Did you close your eyes?</div>
+                    <label class="radio-option-light">
+                        <input type="radio" name="lang_read" value="yes"> Yes
+                    </label>
+                    <label class="radio-option-light">
+                        <input type="radio" name="lang_read" value="no"> No
+                    </label>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Writing</div>
+                    <div class="card-subtitle">Write a complete sentence (must contain a subject and a verb).</div>
+                    <textarea name="lang_write" class="form-control-light"></textarea>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Copying</div>
+                    <div class="card-subtitle">Copy the design of two intersecting pentagons.</div>
+                    
+                    <div class="canvas-container">
+                        <div class="reference-box">
+                            <svg viewBox="0 0 100 60" style="border: 1px solid #e5e7eb; border-radius:4px; padding: 10px; width:100%;">
+                                <!-- Intersecting pentagons SVG placeholder -->
+                                <polygon points="30,10 50,25 40,50 20,50 10,25" fill="none" stroke="black" stroke-width="2"/>
+                                <polygon points="50,15 70,30 60,55 40,55 30,30" fill="none" stroke="black" stroke-width="2"/>
+                            </svg>
+                            <p>Copy this drawing</p>
+                        </div>
+                        <div class="drawing-area">
+                            <canvas id="drawingCanvas"></canvas>
+                        </div>
+                    </div>
+                    <!-- The screenshot shows "Previously saved drawing" logic, I'll add the button internally to clear -->
+                    <button type="button" class="clear-btn" onclick="clearCanvas()">Clear Drawing</button>
+                    <p style="font-size: 11px; color:#9ca3af; text-align:center; margin-top:5px;">Previously saved drawing state is managed automatically.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; margin-bottom: 50px; overflow: hidden;">
+                <button type="button" class="btn-nav btn-prev" id="prevBtn" style="display: none;">Previous</button>
+                <button type="button" class="btn-nav btn-next" id="nextBtn">Next Section</button>
+                <button type="submit" class="btn-nav btn-next" id="submitBtn" style="display: none;">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // State Persistence & Navigation logic
+        const totalSections = 5; // Updated to 5 distinct screenshot views
+        let currentSection = 1;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedState = localStorage.getItem('mmse_new_state');
+            if (savedState) {
+                const parsedState = JSON.parse(savedState);
+                currentSection = parsedState.currentSection || 1;
+                
+                if (parsedState.formData) {
+                    for (const [key, value] of Object.entries(parsedState.formData)) {
+                        const inputs = document.getElementsByName(key);
+                        if (inputs.length > 0) {
+                            if (inputs[0].type === 'radio') {
+                                for(let input of inputs) {
+                                    if (input.value === value) input.checked = true;
+                                }
+                            } else {
+                                inputs[0].value = value;
+                            }
+                        }
+                    }
+                }
+
+                if (parsedState.canvasData) {
+                    const img = new Image();
+                    img.onload = () => { ctx.drawImage(img, 0, 0); };
+                    img.src = parsedState.canvasData;
+                }
+            }
+            updateUI();
+            initCanvas();
+        });
+
+        function saveState() {
+            const formData = new FormData(document.getElementById('mmseForm'));
+            const dataObj = {};
+            formData.forEach((value, key) => { dataObj[key] = value; });
+            
+            const state = {
+                currentSection,
+                formData: dataObj,
+                canvasData: canvas.toDataURL()
+            };
+            localStorage.setItem('mmse_new_state', JSON.stringify(state));
+        }
+
+        let regTimerStarted = false;
+        function updateUI() {
+            document.querySelectorAll('.test-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(`section-${currentSection}`).classList.add('active');
+
+            document.getElementById('prevBtn').style.display = currentSection === 1 ? 'none' : 'block';
+            if (currentSection === totalSections) {
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('submitBtn').style.display = 'block';
+                // Trigger canvas resize to fit container
+                resizeCanvas();
+            } else {
+                document.getElementById('nextBtn').style.display = 'block';
+                document.getElementById('submitBtn').style.display = 'none';
+            }
+
+            // Section 2 timer logic
+            if (currentSection === 2 && !regTimerStarted) {
+                regTimerStarted = true;
+                let timeLeft = 5;
+                const timerEl = document.getElementById('regTimer');
+                const pInterval = setInterval(() => {
+                    timeLeft--;
+                    if(timeLeft > 0) {
+                        timerEl.textContent = `Memorize these words. ${timeLeft}s`;
+                    } else {
+                        timerEl.textContent = `Time's up! Please click Next Section.`;
+                        clearInterval(pInterval);
+                    }
+                }, 1000);
+            }
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            saveState();
+            if (currentSection < totalSections) {
+                currentSection++;
+                updateUI();
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            saveState();
+            if (currentSection > 1) {
+                currentSection--;
+                updateUI();
+            }
+        });
+
+        // Form Submit
+        document.getElementById('mmseForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            saveState();
+
+            const formData = new FormData(e.target);
+            const dataObj = { testId: 'MMSE_NewLayout', userId: 'test_user', timestamp: new Date().toISOString() };
+            formData.forEach((value, key) => { dataObj[key] = value; });
+
+            try {
+                const response = await fetch('/api/submit-test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dataObj)
+                });
+                
+                if (response.ok) {
+                    localStorage.removeItem('mmse_new_state');
+                    window.location.href = 'feedback.html';
+                } else {
+                    alert("Submission warning. Going to feedback anyway.");
+                    window.location.href = 'feedback.html';
+                }
+            } catch (err) {
+                console.error(err);
+                window.location.href = 'feedback.html';
+            }
+        });
+
+        // Canvas Drawing Logic
+        const canvas = document.getElementById('drawingCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let lastX = 0; let lastY = 0;
+
+        function initCanvas() {
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+        }
+
+        function resizeCanvas() {
+            const parent = canvas.parentElement;
+            // Prevent clearing if it has data, or save/restore
+            const imgData = canvas.toDataURL();
+            canvas.width = parent.offsetWidth; 
+            canvas.height = 300; // Fixed height
+            initCanvas();
+            const img = new Image();
+            img.onload = () => { ctx.drawImage(img, 0, 0, canvas.width, canvas.height); };
+            img.src = imgData;
+        }
+
+        function getMousePos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const pos = getMousePos(e);
+            [lastX, lastY] = [pos.x, pos.y];
+            e.preventDefault();
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const pos = getMousePos(e);
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            [lastX, lastY] = [pos.x, pos.y];
+            e.preventDefault();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+            saveState(); 
+        }
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+        canvas.addEventListener('touchstart', startDrawing, {passive: false});
+        canvas.addEventListener('touchmove', draw, {passive: false});
+        canvas.addEventListener('touchend', stopDrawing);
+        canvas.addEventListener('touchcancel', stopDrawing);
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            saveState();
+        }
+        
+        window.addEventListener('resize', () => {
+            if(currentSection === 5) resizeCanvas();
+        });
+    </script>
+
+    <script>
+        (function() {
+            // Check immediately to prevent flicker if possible
+            if(localStorage.getItem('smriti_theme') === 'light') {
+                document.body.classList.add('light-theme');
+            }
+            
+            window.addEventListener('DOMContentLoaded', () => {
+                const themeBtn = document.getElementById('themeToggleBtn');
+                if(themeBtn) {
+                    if(document.body.classList.contains('light-theme')) {
+                        themeBtn.innerHTML = '🌙 Dark';
+                    }
+                    themeBtn.addEventListener('click', () => {
+                        document.body.classList.toggle('light-theme');
+                        const isLight = document.body.classList.contains('light-theme');
+                        localStorage.setItem('smriti_theme', isLight ? 'light' : 'dark');
+                        themeBtn.innerHTML = isLight ? '🌙 Dark' : '☀️ Light';
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

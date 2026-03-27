@@ -13,6 +13,76 @@
   --font-family: 'Poppins', sans-serif;
 }
 
+body.light-theme {
+  --bg-dark: #f9fafb;
+  --bg-card: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --accent-color: #4f46e5;
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --glass-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .card,
+body.light-theme .image-card,
+body.light-theme .accordion {
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .form-control-dark,
+body.light-theme .form-control-light,
+body.light-theme .radio-option-light,
+body.light-theme .form-control {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    color: #111827;
+}
+
+body.light-theme .form-control-dark::placeholder,
+body.light-theme .form-control-light::placeholder,
+body.light-theme .form-control::placeholder {
+    color: #9ca3af;
+}
+
+body.light-theme .hero-section h1 {
+    background: none;
+    -webkit-text-fill-color: #111827;
+    color: #111827;
+}
+
+body.light-theme .accordion-body {
+    background: #f9fafb;
+}
+
+body.light-theme .canvas-area,
+body.light-theme .image-wrapper,
+body.light-theme .status-indicator {
+    background: #f3f4f6;
+}
+
+body.light-theme .status-indicator {
+    border: 1px solid #d1d5db;
+    color: #111827;
+}
+
+body.light-theme .btn-prev,
+body.light-theme .btn-cancel,
+body.light-theme .btn-instructions,
+body.light-theme .clear-btn {
+    background: transparent;
+    border: 1px solid #d1d5db;
+    color: #374151;
+}
+
+body.light-theme .btn-prev:hover,
+body.light-theme .btn-cancel:hover,
+body.light-theme .btn-instructions:hover,
+body.light-theme .clear-btn:hover {
+    background: #f3f4f6;
+    color: #111827;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {

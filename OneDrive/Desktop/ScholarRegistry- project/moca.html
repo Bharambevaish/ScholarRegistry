@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoCA Assessment - ScholarRegistry SaaS</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: var(--bg-dark); color: var(--text-primary); margin: 0; font-family: var(--font-family); }
+        .navbar { background: var(--bg-card); /* just using generic nav if we had one */ }
+        
+        .test-container { max-width: 900px; margin: 20px auto; position: relative; padding: 0 20px;}
+        
+        .page-main-title { font-size: 22px; font-weight: 700; color: var(--text-primary); margin-bottom: 5px; }
+        .section-header { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 25px; }
+        
+        .test-section { display: none; animation: fadeIn 0.3s ease; }
+        .test-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card { background: rgba(16, 30, 44, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 40px; margin-bottom: 25px; box-shadow: var(--glass-shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 200px;}
+        
+        .timer-box { width: 100%; max-width: 600px; text-align: center; padding: 40px; background: rgba(0,0,0,0.2); border: 1px dashed var(--glass-border); border-radius: 8px; }
+        .timer-words { font-size: 20px; font-weight: 600; color: var(--accent-color); margin-bottom: 15px; }
+        .timer-countdown { font-size: 12px; color: var(--text-secondary); }
+
+        .btn-action { background: var(--accent-color); border: none; color: white; padding: 10px 20px; border-radius: 4px; font-size: 14px; cursor: pointer; transition: background 0.2s; }
+        .btn-action:hover { opacity: 0.9; }
+
+        .vigilance-container { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 8px; width: 100%; max-width: 600px;}
+        .letter-circle { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--glass-border); display: flex; justify-content: center; align-items: center; font-size: 14px; font-weight: 600; cursor: pointer; user-select: none; background: rgba(0,0,0,0.2); color: white; transition: all 0.2s;}
+        .letter-circle.selected { background: var(--accent-color); color: white; border-color: var(--accent-color); }
+        .vigilance-desc { font-size: 12px; color: var(--text-secondary); text-align: center; }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 20px;}
+        .btn-nav { padding: 8px 16px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit;}
+        .btn-prev { background: transparent; border: 1px solid var(--glass-border); color: var(--text-secondary); }
+        .btn-next { background: var(--accent-color); border: none; color: white; }
+        .btn-next:hover { opacity: 0.9; }
+        
+        .bilingual-toggle-container { display: flex; justify-content: flex-end; margin-bottom: 20px; padding-top: 10px;}
+        .bilingual-toggle { background: transparent; border: 1px solid var(--accent-color); color: var(--accent-color); padding: 6px 12px; font-size: 12px; border-radius: 4px; cursor: pointer; }
+
+    </style>
+</head>
+<body>
+
+
+    <div class="test-container">
+        
+        <div class="bilingual-toggle-container">
+            
+        
+        <button class="bilingual-toggle" id="langToggle">Switch to Marathi</button>
+        </div>
+
+        <div class="page-main-title">MoCA Test Demo</div>
+
+        <form id="mocaForm">
+
+            <!-- Section 1: Memory Registration -->
+            <div class="test-section active" id="section-1">
+                <div class="section-header">Memory Registration</div>
+                
+                <div class="card">
+                    <div class="timer-box" id="memoryBox">
+                        <div class="timer-words" id="memoryWords">Apple • Table • Chair • Book • Pen</div>
+                        <div class="timer-countdown" id="memoryTimer">Memorize these words. They will disappear in 4 seconds.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Digit Span -->
+            <div class="test-section" id="section-2">
+                <div class="section-header">Digit Span</div>
+                
+                <div class="card">
+                    <button type="button" class="btn-action">Start Forward Sequence</button>
+                </div>
+            </div>
+
+            <!-- Section 3: Vigilance -->
+            <div class="test-section" id="section-3">
+                <div class="section-header">Vigilance</div>
+                
+                <div class="card">
+                    <div class="vigilance-container" id="vigilanceGrid">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div class="vigilance-desc">Click on every letter 'A'.</div>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button type="button" class="btn-nav btn-prev" id="prevBtn" disabled>Previous</button>
+                <button type="button" class="btn-nav btn-next" id="nextBtn" style="margin-left:auto;">Next</button>
+                <button type="submit" class="btn-nav btn-next" id="submitBtn" style="display: none; margin-left:auto;">Finish</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Data for Vigilance
+        const vigilanceSequence = ['A', 'B', 'A', 'C', 'A', 'D', 'A', 'F', 'A'];
+        const vGrid = document.getElementById('vigilanceGrid');
+        
+        vigilanceSequence.forEach((letter, idx) => {
+            const div = document.createElement('div');
+            div.className = 'letter-circle';
+            div.textContent = letter;
+            div.dataset.index = idx;
+            div.addEventListener('click', () => {
+                div.classList.toggle('selected');
+            });
+            vGrid.appendChild(div);
+        });
+
+        // Navigation
+        const totalSections = 3;
+        let currentSection = 1;
+        let memoryTimerStarted = false;
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentSection < totalSections) {
+                currentSection++;
+                updateUI();
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentSection > 1) {
+                currentSection--;
+                updateUI();
+            }
+        });
+
+        function updateUI() {
+            document.querySelectorAll('.test-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(`section-${currentSection}`).classList.add('active');
+
+            if (currentSection === 1) {
+                document.getElementById('prevBtn').disabled = true;
+                document.getElementById('prevBtn').style.opacity = '0.5';
+            } else {
+                document.getElementById('prevBtn').disabled = false;
+                document.getElementById('prevBtn').style.opacity = '1';
+            }
+
+            if (currentSection === totalSections) {
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('submitBtn').style.display = 'block';
+            } else {
+                document.getElementById('nextBtn').style.display = 'block';
+                document.getElementById('submitBtn').style.display = 'none';
+            }
+
+            // Section 1 Timer Logic
+            if (currentSection === 1 && !memoryTimerStarted) {
+                startMemoryTimer();
+            }
+        }
+
+        function startMemoryTimer() {
+            memoryTimerStarted = true;
+            let timeLeft = 4;
+            const wordsEl = document.getElementById('memoryWords');
+            const timerEl = document.getElementById('memoryTimer');
+            
+            const pInterval = setInterval(() => {
+                timeLeft--;
+                if(timeLeft > 0) {
+                    timerEl.textContent = `Memorize these words. They will disappear in ${timeLeft} seconds.`;
+                } else {
+                    wordsEl.style.display = 'none';
+                    timerEl.textContent = `Time's up! The words are hidden.`;
+                    clearInterval(pInterval);
+                }
+            }, 1000);
+        }
+
+        // Initialize first section
+        updateUI();
+
+        // Form Submit
+        document.getElementById('mocaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Collect vigilance clicks
+            const vigilanceClicks = Array.from(document.querySelectorAll('.letter-circle.selected')).map(el => el.dataset.index);
+
+            const dataObj = { 
+                testId: 'MoCA_NewLayout', 
+                userId: 'test_user', 
+                timestamp: new Date().toISOString(),
+                vigilanceSelections: vigilanceClicks
+            };
+
+            try {
+                const response = await fetch('/api/submit-test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dataObj)
+                });
+                
+                window.location.href = 'feedback.html';
+            } catch (err) {
+                console.error(err);
+                window.location.href = 'feedback.html';
+            }
+        });
+    </script>
+
+    <script>
+        (function() {
+            // Check immediately to prevent flicker if possible
+            if(localStorage.getItem('smriti_theme') === 'light') {
+                document.body.classList.add('light-theme');
+            }
+            
+            window.addEventListener('DOMContentLoaded', () => {
+                const themeBtn = document.getElementById('themeToggleBtn');
+                if(themeBtn) {
+                    if(document.body.classList.contains('light-theme')) {
+                        themeBtn.innerHTML = '🌙 Dark';
+                    }
+                    themeBtn.addEventListener('click', () => {
+                        document.body.classList.toggle('light-theme');
+                        const isLight = document.body.classList.contains('light-theme');
+                        localStorage.setItem('smriti_theme', isLight ? 'light' : 'dark');
+                        themeBtn.innerHTML = isLight ? '🌙 Dark' : '☀️ Light';
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

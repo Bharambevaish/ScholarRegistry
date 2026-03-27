@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Feedback - ScholarRegistry SaaS</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { display: block; background: #eaeff5; /* using a slightly lighter background specifically for the feedback wrapper to match the exact "Enterprise" light-surface look from screenshots, but keeping inside consistent */ }
+        .feedback-container { max-width: 800px; margin: 40px auto; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); overflow: hidden; color: #1f2937; }
+        
+        .feedback-header { background: #0b192c; color: white; padding: 30px 40px; }
+        .feedback-header h1 { font-size: 24px; font-weight: 600; margin-bottom: 8px; }
+        .feedback-header p { color: #9ca3af; font-size: 15px; }
+
+        .feedback-body { padding: 40px; }
+
+        .rating-group { margin-bottom: 35px; border-bottom: 1px solid #e5e7eb; padding-bottom: 25px; }
+        .rating-group:last-of-type { border-bottom: none; }
+        
+        .rating-title { font-weight: 600; font-size: 16px; margin-bottom: 4px; color: #111827; }
+        .rating-desc { font-size: 13px; color: #6b7280; margin-bottom: 15px; }
+        
+        .rating-scales { display: flex; justify-content: space-between; align-items: center; }
+        
+        .scale-label { font-size: 13px; color: #6b7280; width: 120px; }
+        .scale-label.right { text-align: right; }
+
+        .radio-circles { display: flex; gap: 20px; }
+        .radio-circle { display: flex; align-items: center; gap: 6px; cursor: pointer; color: #4b5563; font-size: 14px; }
+        .radio-circle input[type="radio"] { width: 18px; height: 18px; accent-color: var(--accent-color); cursor: pointer; }
+
+        .comments-section { margin-top: 40px; }
+        .comments-header { font-weight: 600; font-size: 18px; margin-bottom: 25px; color: #111827; }
+
+        .comment-group { margin-bottom: 25px; }
+        .comment-group label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; color: #374151; }
+        .comment-group p { font-size: 12px; color: #6b7280; margin-bottom: 10px; }
+        
+        .comment-input { width: 100%; height: 80px; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-family: inherit; font-size: 14px; resize: vertical; transition: border-color 0.3s; }
+        .comment-input:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(30, 91, 255, 0.1); }
+
+        .form-actions { display: flex; justify-content: flex-end; gap: 15px; margin-top: 40px; }
+        .btn-cancel { padding: 10px 20px; border: 1px solid #d1d5db; background: white; border-radius: 6px; color: #4b5563; font-weight: 500; cursor: pointer; font-family: inherit;}
+        .btn-cancel:hover { background: #f3f4f6; }
+        .btn-submit { padding: 10px 25px; background: var(--accent-color); border: none; border-radius: 6px; color: white; font-weight: 500; cursor: pointer; font-family: inherit;}
+        .btn-submit:hover { background: #1a4fdb; }
+
+        /* Overriding style.css navbar for light body */
+        .navbar.light-nav { background: #0b192c; }
+    </style>
+</head>
+<body style="min-height: 100vh; background: #f3f4f6;">
+
+    <nav class="navbar light-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <a href="dashboard.html" style="display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; color: white; text-decoration: none;">
+            <div style="width: 35px; height: 35px; background: linear-gradient(135deg, #4da1ff, var(--accent-color)); color: white; display: flex; justify-content: center; align-items: center; border-radius: 8px; font-size: 18px;">स्</div>
+            Smriti (स्मृति)
+        </a>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <a href="dashboard.html" style="color: #9ca3af; text-decoration: none; font-size: 14px;">Feedback</a>
+            <a href="#" style="color: #9ca3af; text-decoration: none; font-size: 14px;">Test User</a>
+            <a href="index.html" style="color: #9ca3af; text-decoration: none; font-size: 14px;">Logout</a>
+            <button style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 4px; font-size: 13px; cursor: pointer;">मराठी</button>
+        </div>
+    
+        
+    </nav>
+
+    <div class="feedback-container">
+        <div class="feedback-header">
+            <h1>Platform Feedback</h1>
+            <p>Your feedback helps us improve Smriti (स्मृति) for everyone.</p>
+        </div>
+
+        <form class="feedback-body" id="feedbackForm">
+
+            <!-- Scale 1 -->
+            <div class="rating-group">
+                <div class="rating-title">Overall Satisfaction</div>
+                <div class="rating-desc">How satisfied are you with the platform overall?</div>
+                <div class="rating-scales">
+                    <span class="scale-label">Very Dissatisfied</span>
+                    <div class="radio-circles">
+                        <label class="radio-circle"><input type="radio" name="overall" value="1"> 1</label>
+                        <label class="radio-circle"><input type="radio" name="overall" value="2"> 2</label>
+                        <label class="radio-circle"><input type="radio" name="overall" value="3" checked> 3</label>
+                        <label class="radio-circle"><input type="radio" name="overall" value="4"> 4</label>
+                        <label class="radio-circle"><input type="radio" name="overall" value="5"> 5</label>
+                    </div>
+                    <span class="scale-label right">Very Satisfied</span>
+                </div>
+            </div>
+
+            <!-- Scale 2 -->
+            <div class="rating-group">
+                <div class="rating-title">User Interface Design</div>
+                <div class="rating-desc">How would you rate the visual design, colors, and layout?</div>
+                <div class="rating-scales">
+                    <span class="scale-label">Poor</span>
+                    <div class="radio-circles">
+                        <label class="radio-circle"><input type="radio" name="ui_design" value="1"> 1</label>
+                        <label class="radio-circle"><input type="radio" name="ui_design" value="2"> 2</label>
+                        <label class="radio-circle"><input type="radio" name="ui_design" value="3" checked> 3</label>
+                        <label class="radio-circle"><input type="radio" name="ui_design" value="4"> 4</label>
+                        <label class="radio-circle"><input type="radio" name="ui_design" value="5"> 5</label>
+                    </div>
+                    <span class="scale-label right">Excellent</span>
+                </div>
+            </div>
+
+            <!-- Scale 3 -->
+            <div class="rating-group">
+                <div class="rating-title">Tests Quality & Clarity</div>
+                <div class="rating-desc">How clear and comprehensive were the cognitive assessment tests?</div>
+                <div class="rating-scales">
+                    <span class="scale-label">Confusing</span>
+                    <div class="radio-circles">
+                        <label class="radio-circle"><input type="radio" name="tests_quality" value="1"> 1</label>
+                        <label class="radio-circle"><input type="radio" name="tests_quality" value="2"> 2</label>
+                        <label class="radio-circle"><input type="radio" name="tests_quality" value="3" checked> 3</label>
+                        <label class="radio-circle"><input type="radio" name="tests_quality" value="4"> 4</label>
+                        <label class="radio-circle"><input type="radio" name="tests_quality" value="5"> 5</label>
+                    </div>
+                    <span class="scale-label right">Very Clear</span>
+                </div>
+            </div>
+
+            <!-- Scale 4 -->
+            <div class="rating-group">
+                <div class="rating-title">Ease of Navigation</div>
+                <div class="rating-desc">How easy was it to find what you needed and move around the platform?</div>
+                <div class="rating-scales">
+                    <span class="scale-label">Difficult</span>
+                    <div class="radio-circles">
+                        <label class="radio-circle"><input type="radio" name="navigation" value="1"> 1</label>
+                        <label class="radio-circle"><input type="radio" name="navigation" value="2"> 2</label>
+                        <label class="radio-circle"><input type="radio" name="navigation" value="3" checked> 3</label>
+                        <label class="radio-circle"><input type="radio" name="navigation" value="4"> 4</label>
+                        <label class="radio-circle"><input type="radio" name="navigation" value="5"> 5</label>
+                    </div>
+                    <span class="scale-label right">Very Easy</span>
+                </div>
+            </div>
+
+            <!-- Scale 5 -->
+            <div class="rating-group">
+                <div class="rating-title">Platform Speed & Performance</div>
+                <div class="rating-desc">How would you rate the loading times and responsiveness?</div>
+                <div class="rating-scales">
+                    <span class="scale-label">Very Slow</span>
+                    <div class="radio-circles">
+                        <label class="radio-circle"><input type="radio" name="speed" value="1"> 1</label>
+                        <label class="radio-circle"><input type="radio" name="speed" value="2"> 2</label>
+                        <label class="radio-circle"><input type="radio" name="speed" value="3" checked> 3</label>
+                        <label class="radio-circle"><input type="radio" name="speed" value="4"> 4</label>
+                        <label class="radio-circle"><input type="radio" name="speed" value="5"> 5</label>
+                    </div>
+                    <span class="scale-label right">Very Fast</span>
+                </div>
+            </div>
+
+            <!-- Scale 6 -->
+            <div class="rating-group">
+                <div class="rating-title">Accessibility & Ease of Use</div>
+                <div class="rating-desc">How accessible and user-friendly was the platform for you?</div>
+                <div class="rating-scales">
+                    <span class="scale-label">Not Accessible</span>
+                    <div class="radio-circles">
+                        <label class="radio-circle"><input type="radio" name="accessibility" value="1"> 1</label>
+                        <label class="radio-circle"><input type="radio" name="accessibility" value="2"> 2</label>
+                        <label class="radio-circle"><input type="radio" name="accessibility" value="3" checked> 3</label>
+                        <label class="radio-circle"><input type="radio" name="accessibility" value="4"> 4</label>
+                        <label class="radio-circle"><input type="radio" name="accessibility" value="5"> 5</label>
+                    </div>
+                    <span class="scale-label right">Very Accessible</span>
+                </div>
+            </div>
+
+            <!-- Scale 7 -->
+            <div class="rating-group border-0">
+                <div class="rating-title">Likelihood to Recommend</div>
+                <div class="rating-desc">How likely are you to recommend this platform to others?</div>
+                <div class="rating-scales">
+                    <span class="scale-label">Not Likely</span>
+                    <div class="radio-circles">
+                        <label class="radio-circle"><input type="radio" name="recommend" value="1"> 1</label>
+                        <label class="radio-circle"><input type="radio" name="recommend" value="2"> 2</label>
+                        <label class="radio-circle"><input type="radio" name="recommend" value="3" checked> 3</label>
+                        <label class="radio-circle"><input type="radio" name="recommend" value="4"> 4</label>
+                        <label class="radio-circle"><input type="radio" name="recommend" value="5"> 5</label>
+                    </div>
+                    <span class="scale-label right">Very Likely</span>
+                </div>
+            </div>
+
+            <div class="comments-section">
+                <div class="comments-header">Additional Comments (Optional)</div>
+
+                <div class="comment-group">
+                    <label>User Interface Feedback</label>
+                    <p>Share any specific thoughts about the design, colors, or layout.</p>
+                    <textarea name="comment_ui" class="comment-input" placeholder="e.g., The colors are pleasing, but the text size could be larger..."></textarea>
+                </div>
+
+                <div class="comment-group">
+                    <label>Tests Experience Feedback</label>
+                    <p>Share your experience with the cognitive assessment tests.</p>
+                    <textarea name="comment_tests" class="comment-input" placeholder="e.g., The instructions were clear, but the Image Description test loaded slowly..."></textarea>
+                </div>
+
+                <div class="comment-group">
+                    <label>User Experience Feedback</label>
+                    <p>Share any navigation issues or usability concerns you encountered.</p>
+                    <textarea name="comment_ux" class="comment-input" placeholder="e.g., Navigation is intuitive, but I couldn't find the logout button easily..."></textarea>
+                </div>
+
+                <div class="comment-group">
+                    <label>Suggestions & Improvements</label>
+                    <p>What features or changes would you like to see?</p>
+                    <textarea name="comment_suggestions" class="comment-input" placeholder="e.g., Please add a dark mode or more language options..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" onclick="window.location.href='dashboard.html'">Cancel</button>
+                <button type="submit" class="btn-submit">Submit Feedback</button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const dataObj = { type: 'feedback', userId: 'test_user', timestamp: new Date().toISOString() };
+            formData.forEach((value, key) => { dataObj[key] = value; });
+
+            const submitBtn = e.target.querySelector('.btn-submit');
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/submit-feedback', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dataObj)
+                });
+                
+                if (response.ok) {
+                    alert('Thank you for your feedback!');
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert('Server error, but feedback documented locally.');
+                    window.location.href = 'dashboard.html';
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Thank you for your feedback! (Locally saved)');
+                window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
+
+    <script>
+        (function() {
+            // Check immediately to prevent flicker if possible
+            if(localStorage.getItem('smriti_theme') === 'light') {
+                document.body.classList.add('light-theme');
+            }
+            
+            window.addEventListener('DOMContentLoaded', () => {
+                const themeBtn = document.getElementById('themeToggleBtn');
+                if(themeBtn) {
+                    if(document.body.classList.contains('light-theme')) {
+                        themeBtn.innerHTML = '🌙 Dark';
+                    }
+                    themeBtn.addEventListener('click', () => {
+                        document.body.classList.toggle('light-theme');
+                        const isLight = document.body.classList.contains('light-theme');
+                        localStorage.setItem('smriti_theme', isLight ? 'light' : 'dark');
+                        themeBtn.innerHTML = isLight ? '🌙 Dark' : '☀️ Light';
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

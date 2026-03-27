@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACE-III Assessment - ScholarRegistry SaaS</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: var(--bg-dark); color: var(--text-primary); margin: 0; font-family: var(--font-family); }
+        
+        .test-container { max-width: 900px; margin: 20px auto; position: relative; padding: 0 20px;}
+        
+        .page-main-title { font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 5px; }
+        .page-subtitle { font-size: 13px; color: var(--text-secondary); margin-bottom: 30px; }
+
+        .section-group { margin-bottom: 25px; }
+        .section-title { font-size: 14px; font-weight: 600; color: var(--accent-color); margin-bottom: 10px; }
+
+        .accordion { background: rgba(16, 30, 44, 0.6); border: 1px solid var(--glass-border); border-radius: 6px; margin-bottom: 10px; overflow: hidden; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .accordion-header { padding: 15px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; color: var(--text-primary); background: transparent; transition: background 0.2s; border-bottom: 1px solid transparent; }
+        .accordion-header:hover { background: rgba(255,255,255,0.05); }
+        .accordion-body { padding: 20px; border-top: 1px solid var(--glass-border); display: none; background: rgba(0,0,0,0.2); }
+        .accordion.open .accordion-body { display: block; }
+        .accordion.open .accordion-header { background: rgba(255,255,255,0.05); border-bottom-color: var(--glass-border); }
+
+        .form-control-light { width: 100%; padding: 10px; border: 1px solid var(--glass-border); border-radius: 4px; font-size: 14px; background: rgba(0,0,0,0.2); color: white; margin-bottom: 10px; box-sizing: border-box; transition: border-color 0.2s;}
+        .form-control-light:focus { border-color: var(--accent-color); outline: none; }
+        .form-control-light::placeholder { color: var(--text-secondary); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 10px;}
+        
+        .timer-box { font-size: 20px; font-weight: 600; color: var(--accent-color); margin: 10px 0; font-family: monospace;}
+        .btn-action { background: var(--accent-color); border: none; color: white; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; }
+        .btn-action:hover { opacity: 0.9; }
+        
+        .canvas-area { border: 1px solid var(--glass-border); border-radius: 4px; overflow: hidden; background: #e5e7eb; position: relative; margin-bottom: 10px;}
+        canvas { display: block; cursor: crosshair; width: 100%; height: 200px; }
+        .clear-btn { padding: 6px 12px; background: transparent; border: 1px solid var(--glass-border); color: white; border-radius: 4px; font-size: 12px; cursor: pointer;}
+        .clear-btn:hover { background: rgba(255,255,255,0.1); }
+
+        .btn-submit { background: var(--accent-color); border: none; color: white; font-size: 14px; padding: 10px 20px; border-radius: 6px; cursor: pointer; margin-top: 30px; margin-bottom: 50px; text-decoration: none; display: block; width: 100%; text-align: center; font-weight: 600;}
+        .btn-submit:hover { opacity: 0.9; }
+
+    </style>
+</head>
+<body>
+
+
+
+    <div class="test-container">
+        
+        <div class="page-main-title">Addenbrooke's Cognitive Examination III (ACE-III)</div>
+        <div class="page-subtitle">Comprehensive cognitive assessment for dementia screening and differential diagnosis</div>
+
+        <form id="aceForm">
+
+            <!-- Attention - Orientation -->
+            <div class="section-group">
+                <div class="section-title">Attention - Orientation (10 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Enter the current time details.</div>
+                    <div class="accordion-body">
+                        <div class="grid-2">
+                            <input type="text" name="time_year" class="form-control-light" placeholder="Year">
+                            <input type="text" name="time_season" class="form-control-light" placeholder="Season">
+                            <input type="text" name="time_month" class="form-control-light" placeholder="Month">
+                            <input type="text" name="time_date" class="form-control-light" placeholder="Date">
+                            <input type="text" name="time_day" class="form-control-light" placeholder="Day">
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Enter the current place details.</div>
+                    <div class="accordion-body">
+                        <div class="grid-2">
+                            <input type="text" name="place_country" class="form-control-light" placeholder="Country">
+                            <input type="text" name="place_state" class="form-control-light" placeholder="State">
+                            <input type="text" name="place_city" class="form-control-light" placeholder="City/Town">
+                            <input type="text" name="place_hospital" class="form-control-light" placeholder="Hospital/Building">
+                            <input type="text" name="place_floor" class="form-control-light" placeholder="Floor/Ward">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attention - Registration -->
+            <div class="section-group">
+                <div class="section-title">Attention - Registration (3 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Repeat and memorize: LEMON, KEY, BALL.</div>
+                    <div class="accordion-body">
+                        <input type="text" name="reg_lemon" class="form-control-light" placeholder="Score for Lemon (0-1)">
+                        <input type="text" name="reg_key" class="form-control-light" placeholder="Score for Key (0-1)">
+                        <input type="text" name="reg_ball" class="form-control-light" placeholder="Score for Ball (0-1)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attention - Concentration -->
+            <div class="section-group">
+                <div class="section-title">Attention - Concentration (5 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Subtract 7 from 100 five times.</div>
+                    <div class="accordion-body">
+                        <div class="grid-2">
+                            <input type="number" name="sub_1" class="form-control-light" placeholder="93?">
+                            <input type="number" name="sub_2" class="form-control-light" placeholder="86?">
+                            <input type="number" name="sub_3" class="form-control-light" placeholder="79?">
+                            <input type="number" name="sub_4" class="form-control-light" placeholder="72?">
+                            <input type="number" name="sub_5" class="form-control-light" placeholder="65?">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory - Recall of 3 Words -->
+            <div class="section-group">
+                <div class="section-title">Memory - Recall of 3 Words (3 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Recall the 3 words learned in the Attention section.</div>
+                    <div class="accordion-body">
+                        <input type="text" name="rec_word1" class="form-control-light" placeholder="Word 1">
+                        <input type="text" name="rec_word2" class="form-control-light" placeholder="Word 2">
+                        <input type="text" name="rec_word3" class="form-control-light" placeholder="Word 3">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory - Anterograde -->
+            <div class="section-group">
+                <div class="section-title">Memory - Anterograde (7 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Learn the name and address: Rajesh Kumar, 42 MG Road, Andheri, Mumbai.</div>
+                    <div class="accordion-body">
+                        <div class="grid-2">
+                            <label><input type="checkbox" name="ant_rajesh"> Rajesh</label>
+                            <label><input type="checkbox" name="ant_kumar"> Kumar</label>
+                            <label><input type="checkbox" name="ant_42"> 42</label>
+                            <label><input type="checkbox" name="ant_mgroad"> MG Road</label>
+                            <label><input type="checkbox" name="ant_andheri"> Andheri</label>
+                            <label><input type="checkbox" name="ant_mumbai"> Mumbai</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory - Retrograde -->
+            <div class="section-group">
+                <div class="section-title">Memory - Retrograde (4 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Answer the following questions.</div>
+                    <div class="accordion-body">
+                        <input type="text" name="ret_pm" class="form-control-light" placeholder="Name of current Prime Minister">
+                        <input type="text" name="ret_woman" class="form-control-light" placeholder="Name of woman who was PM">
+                        <input type="text" name="ret_us" class="form-control-light" placeholder="Name of US President">
+                        <input type="text" name="ret_us_assassinated" class="form-control-light" placeholder="US President assassinated in 1960s">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fluency -->
+            <div class="section-group">
+                <div class="section-title">Fluency (14 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Name as many words as possible starting with 'P' in 1 minute.</div>
+                    <div class="accordion-body">
+                        <button type="button" class="btn-action" onclick="startTimer('timerP', 60, this)">Start Timer</button>
+                        <div class="timer-box" id="timerP">01:00</div>
+                        <textarea class="form-control-light" rows="3" name="fluency_p" placeholder="Enter words separated by commas..."></textarea>
+                    </div>
+                </div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Name as many animals as possible in 1 minute.</div>
+                    <div class="accordion-body">
+                        <button type="button" class="btn-action" onclick="startTimer('timerA', 60, this)">Start Timer</button>
+                        <div class="timer-box" id="timerA">01:00</div>
+                        <textarea class="form-control-light" rows="3" name="fluency_anim" placeholder="Enter animals separated by commas..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Language - Comprehension -->
+            <div class="section-group">
+                <div class="section-title">Language - Comprehension (3 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Follow the command: 'Point to the one that is a fruit'.</div>
+                    <div class="accordion-body">
+                        <input type="text" name="comp_fruit" class="form-control-light" placeholder="Score/Notes for comprehension task">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Language - Writing -->
+            <div class="section-group">
+                <div class="section-title">Language - Writing (2 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Write two complete sentences about your recent holiday or a hobby.</div>
+                    <div class="accordion-body">
+                        <textarea class="form-control-light" rows="4" name="lang_writing" placeholder="Write sentences here..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Language - Repetition -->
+            <div class="section-group">
+                <div class="section-title">Language - Repetition (4 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Repeat the following exactly.</div>
+                    <div class="accordion-body">
+                        <input type="text" name="lang_rep_1" class="form-control-light" placeholder="Caterpillar">
+                        <input type="text" name="lang_rep_2" class="form-control-light" placeholder="Eccentricity">
+                        <input type="text" name="lang_rep_3" class="form-control-light" placeholder="Unintelligible">
+                        <input type="text" name="lang_rep_4" class="form-control-light" placeholder="Statistician">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Language - Naming -->
+            <div class="section-group">
+                <div class="section-title">Language - Naming (12 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Name the objects shown.</div>
+                    <div class="accordion-body">
+                        <input type="text" name="lang_naming" class="form-control-light" placeholder="Enter answers for 12 line drawings...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Language - Reading & Association -->
+            <div class="section-group">
+                <div class="section-title">Language - Reading & Association (5 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Read the following words aloud: 'Sew', 'Pint', 'Soot', 'Dough', 'Height'.</div>
+                    <div class="accordion-body">
+                        <input type="text" name="lang_read" class="form-control-light" placeholder="Score (0-5)">
+                    </div>
+                </div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Match each word to the correct picture by selecting pairs.</div>
+                    <div class="accordion-body">
+                        <input type="text" name="lang_match" class="form-control-light" placeholder="Score">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visuospatial -->
+            <div class="section-group">
+                <div class="section-title">Visuospatial (16 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Copy the infinity loops.</div>
+                    <div class="accordion-body">
+                        <div class="canvas-area"><canvas id="canvasInfinity"></canvas></div>
+                        <button type="button" class="clear-btn" onclick="clearCanvas('canvasInfinity')">Clear</button>
+                    </div>
+                </div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Copy the wire cube.</div>
+                    <div class="accordion-body">
+                        <div class="canvas-area"><canvas id="canvasCube"></canvas></div>
+                        <button type="button" class="clear-btn" onclick="clearCanvas('canvasCube')">Clear</button>
+                    </div>
+                </div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Draw a clock face with numbers and hands set to ten past five.</div>
+                    <div class="accordion-body">
+                        <div class="canvas-area"><canvas id="canvasClock"></canvas></div>
+                        <button type="button" class="clear-btn" onclick="clearCanvas('canvasClock')">Clear</button>
+                    </div>
+                </div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Count the dots in the squares shown.</div>
+                    <div class="accordion-body">
+                        <input type="text" name="visuo_dots" class="form-control-light" placeholder="Number of dots">
+                    </div>
+                </div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Identify the fragmented letters shown.</div>
+                    <div class="accordion-body">
+                        <input type="text" name="visuo_letters" class="form-control-light" placeholder="Enter identified letters">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory - Delayed Recall & Recognition -->
+            <div class="section-group">
+                <div class="section-title">Memory - Delayed Recall & Recognition (12 points)</div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Recall the Name and Address learned earlier.</div>
+                    <div class="accordion-body">
+                        <div class="grid-2">
+                            <label><input type="checkbox" name="del_rajesh"> Rajesh</label>
+                            <label><input type="checkbox" name="del_kumar"> Kumar</label>
+                            <label><input type="checkbox" name="del_42"> 42</label>
+                            <label><input type="checkbox" name="del_mgroad"> MG Road</label>
+                            <label><input type="checkbox" name="del_andheri"> Andheri</label>
+                            <label><input type="checkbox" name="del_mumbai"> Mumbai</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Recognition Test: Choose whether recall was complete or incomplete.</div>
+                    <div class="accordion-body">
+                        <label><input type="radio" name="recognition" value="complete"> Complete</label><br>
+                        <label><input type="radio" name="recognition" value="incomplete"> Incomplete</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Submit</button>
+
+        </form>
+    </div>
+
+    <script>
+        // Accordion functionality
+        function toggleAccordion(el) {
+            const accordion = el.parentElement;
+            accordion.classList.toggle('open');
+            // If opening a canvas accordion, resize canvas
+            if (accordion.classList.contains('open')) {
+                const canvasElements = accordion.querySelectorAll('canvas');
+                canvasElements.forEach(c => {
+                    if (c.width === 0 || c.width === 300) initCanvasSize(c);
+                });
+            }
+        }
+
+        // Timer Functionality
+        function startTimer(id, duration, btn) {
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            let timeLeft = duration;
+            const display = document.getElementById(id);
+            
+            const timerInterval = setInterval(() => {
+                timeLeft--;
+                const m = Math.floor(timeLeft / 60);
+                const s = timeLeft % 60;
+                display.textContent = `0${m}:${s < 10 ? '0' : ''}${s}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    display.textContent = "Time's up!";
+                    display.style.color = '#ef4444';
+                }
+            }, 1000);
+        }
+
+        // Canvas Functionality for drawing sections
+        const contexts = {};
+        
+        function setupCanvas(id) {
+            const canvas = document.getElementById(id);
+            const ctx = canvas.getContext('2d');
+            contexts[id] = ctx;
+            
+            let isDrawing = false;
+            let lastX = 0; let lastY = 0;
+
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            function getMousePos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            }
+
+            canvas.addEventListener('mousedown', (e) => { isDrawing = true; const pos = getMousePos(e); [lastX, lastY] = [pos.x, pos.y]; e.preventDefault();});
+            canvas.addEventListener('mousemove', (e) => {
+                if (!isDrawing) return;
+                const pos = getMousePos(e);
+                ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(pos.x, pos.y); ctx.stroke();
+                [lastX, lastY] = [pos.x, pos.y]; e.preventDefault();
+            });
+            window.addEventListener('mouseup', () => isDrawing = false);
+            canvas.addEventListener('touchstart', (e) => { isDrawing = true; const pos = getMousePos(e); [lastX, lastY] = [pos.x, pos.y]; e.preventDefault();}, {passive: false});
+            canvas.addEventListener('touchmove', (e) => {
+                if (!isDrawing) return;
+                const pos = getMousePos(e);
+                ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(pos.x, pos.y); ctx.stroke();
+                [lastX, lastY] = [pos.x, pos.y]; e.preventDefault();
+            }, {passive: false});
+            window.addEventListener('touchend', () => isDrawing = false);
+        }
+
+        function initCanvasSize(canvas) {
+            const parent = canvas.parentElement;
+            const imgData = canvas.toDataURL(); // save
+            canvas.width = parent.offsetWidth; 
+            canvas.height = 200;
+            const ctx = contexts[canvas.id];
+            ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            
+            const img = new Image();
+            img.onload = () => { ctx.drawImage(img, 0, 0); };
+            img.src = imgData;
+        }
+
+        function clearCanvas(id) {
+            const canvas = document.getElementById(id);
+            const ctx = contexts[id];
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setupCanvas('canvasInfinity');
+            setupCanvas('canvasCube');
+            setupCanvas('canvasClock');
+
+            // Restore state if needed...
+        });
+
+        // Form Submit
+        document.getElementById('aceForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const dataObj = { testId: 'ACE3_Accordion', userId: 'test_user', timestamp: new Date().toISOString() };
+            formData.forEach((value, key) => { dataObj[key] = value; });
+
+            try {
+                const response = await fetch('/api/submit-test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dataObj)
+                });
+                window.location.href = 'feedback.html';
+            } catch (err) {
+                console.error(err);
+                window.location.href = 'feedback.html';
+            }
+        });
+    </script>
+
+    <script>
+        (function() {
+            // Check immediately to prevent flicker if possible
+            if(localStorage.getItem('smriti_theme') === 'light') {
+                document.body.classList.add('light-theme');
+            }
+            
+            window.addEventListener('DOMContentLoaded', () => {
+                const themeBtn = document.getElementById('themeToggleBtn');
+                if(themeBtn) {
+                    if(document.body.classList.contains('light-theme')) {
+                        themeBtn.innerHTML = '🌙 Dark';
+                    }
+                    themeBtn.addEventListener('click', () => {
+                        document.body.classList.toggle('light-theme');
+                        const isLight = document.body.classList.contains('light-theme');
+                        localStorage.setItem('smriti_theme', isLight ? 'light' : 'dark');
+                        themeBtn.innerHTML = isLight ? '🌙 Dark' : '☀️ Light';
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

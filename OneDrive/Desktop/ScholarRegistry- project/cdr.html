@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDR Assessment - ScholarRegistry SaaS</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: var(--bg-dark); color: var(--text-primary); margin: 0; font-family: var(--font-family); }
+        .navbar.light-nav { background: var(--bg-card); border-bottom: 1px solid var(--glass-border); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center;}
+        .navbar.light-nav .nav-logo { color: var(--text-primary); text-decoration: none; font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 10px;}
+        
+        .test-container { max-width: 900px; margin: 40px auto; position: relative; padding: 0 20px;}
+        
+        .header-section { margin-bottom: 5px; }
+        .page-main-title { font-size: 20px; font-weight: 700; color: var(--text-primary); }
+        
+        .bilingual-toggle { background: transparent; border: 1px solid var(--accent-color); color: var(--accent-color); padding: 6px 12px; font-size: 13px; border-radius: 4px; cursor: pointer; margin-bottom: 15px; }
+        
+        .progress-bar-light { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill-light { height: 100%; background: var(--accent-color); width: 0%; transition: width 0.4s ease; }
+
+        .test-section { display: none; animation: fadeIn 0.3s ease; }
+        .test-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card { background: rgba(16, 30, 44, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 12px; padding: 30px; margin-bottom: 25px; box-shadow: var(--glass-shadow); }
+        
+        .section-header { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 25px; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--text-primary); }
+        .form-control-dark { width: 100%; padding: 12px; border: 1px solid var(--glass-border); border-radius: 6px; font-size: 14px; background: rgba(0,0,0,0.2); color: white; transition: border-color 0.2s; box-sizing: border-box; }
+        .form-control-dark:focus { outline: none; border-color: var(--accent-color); }
+        .form-control-dark::placeholder { color: var(--text-secondary); }
+
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--glass-border);}
+        .btn-nav { padding: 10px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit;}
+        .btn-prev { background: transparent; border: 1px solid var(--glass-border); color: var(--text-secondary); }
+        .btn-next { background: var(--accent-color); border: none; color: white; }
+        .btn-next:hover { opacity: 0.9; }
+        .btn-submit { background: #10b981; border: none; color: white; }
+        .btn-submit:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar light-nav">
+        <a href="dashboard.html" class="nav-logo">
+            <div style="width: 32px; height: 32px; background: linear-gradient(135deg, #4da1ff, var(--accent-color)); color: white; display: flex; justify-content: center; align-items: center; border-radius: 6px; font-size: 16px;">स्</div>
+            <span class="bi-text" data-en="Smriti (स्मृति)" data-mr="स्मृती (Smriti)">Smriti (स्मृति)</span>
+        </a>
+        <a href="dashboard.html" style="color: var(--text-secondary); text-decoration: none; font-size: 14px;" class="bi-text" data-en="Exit Assessment" data-mr="बाहेर पडा">Exit Assessment</a>
+    </nav>
+
+    <div class="test-container">
+        
+        <div class="header-section">
+            <div class="page-main-title">Clinical Dementia Rating (CDR) - Patient Self-Assessment</div>
+        </div>
+        <div style="margin-bottom: 15px; color: var(--text-secondary); font-size: 13px;" id="sectionLabel">Section 1 of 6</div>
+
+        
+        
+        <button class="bilingual-toggle" id="langToggle">Switch to Marathi</button>
+        
+        <div class="progress-bar-light">
+            <div class="progress-fill-light" id="progressFill"></div>
+        </div>
+
+        <form id="cdrForm">
+
+            <!-- Section 1: Memory -->
+            <div class="test-section active" id="section-1">
+                <div class="card">
+                    <div class="section-header">Memory (6 questions)</div>
+                    
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Please remember these three words. You will be asked to recall them later." data-mr="कृपया हे तीन शब्द लक्षात ठेवा. तुम्हाला ते नंतर आठवायला सांगितले जातील.">Please remember these three words. You will be asked to recall them later.</label>
+                        <input type="text" name="mem_1" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <!-- Additional memory questions that were truncated in the screenshot -->
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Can you recall events from yesterday vividly?" data-mr="कालच्या घटना तुम्हाला स्पष्ट आठवतात का?">Can you recall events from yesterday vividly?</label>
+                        <input type="text" name="mem_2" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you frequently misplace commonly used items?" data-mr="तुम्ही रोजच्या वापरातील वस्तू वारंवार विसरता का?">Do you frequently misplace commonly used items?</label>
+                        <input type="text" name="mem_3" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you have trouble remembering names of close family members?" data-mr="जवळच्या कुटुंबातील सदस्यांची नावे लक्षात ठेवण्यात अडचण येते का?">Do you have trouble remembering names of close family members?</label>
+                        <input type="text" name="mem_4" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="How often do you forget appointments or commitments?" data-mr="तुम्ही किती वेळा भेटीच्या वेळा किंवा वचने विसरता?">How often do you forget appointments or commitments?</label>
+                        <input type="text" name="mem_5" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Please recall the three words asked at the beginning of this section." data-mr="या भागाच्या सुरुवातीला विचारलेले तीन शब्द आठवा.">Please recall the three words asked at the beginning of this section.</label>
+                        <input type="text" name="mem_6" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Orientation -->
+            <div class="test-section" id="section-2">
+                <div class="card">
+                    <div class="section-header">Orientation (6 questions)</div>
+                    
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="What is today's date?" data-mr="आजची तारीख काय आहे?">What is today's date?</label>
+                        <input type="text" name="ori_1" class="form-control-dark" placeholder="DD/MM/YYYY">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="What day of the week is it?" data-mr="आज कोणता वार आहे?">What day of the week is it?</label>
+                        <input type="text" name="ori_2" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="What month is it right now?" data-mr="सध्या कोणता महिना चालू आहे?">What month is it right now?</label>
+                        <input type="text" name="ori_3" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="What year is it?" data-mr="कोणते वर्ष चालू आहे?">What year is it?</label>
+                        <input type="text" name="ori_4" class="form-control-dark" placeholder="YYYY">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Where are you right now?" data-mr="तुम्ही सध्या कुठे आहात?">Where are you right now?</label>
+                        <input type="text" name="ori_5" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you ever feel confused about where you are?" data-mr="तुम्ही कुठे आहात याबद्दल कधी गोंधळल्यासारखे वाटते का?">Do you ever feel confused about where you are?</label>
+                        <input type="text" name="ori_6" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Judgment -->
+            <div class="test-section" id="section-3">
+                <div class="card">
+                    <div class="section-header">Judgment & Problem-Solving (5 questions)</div>
+                    
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="If you smelled smoke in your home, what would you do?" data-mr="जर तुम्हाला घरात धुराचा वास आला, तर तुम्ही काय कराल?">If you smelled smoke in your home, what would you do?</label>
+                        <input type="text" name="jud_1" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="If you lost your house keys, what would you do next?" data-mr="जर तुमच्या घराच्या चाव्या हरवल्या, तर तुम्ही पुढे काय कराल?">If you lost your house keys, what would you do next?</label>
+                        <input type="text" name="jud_2" class="form-control-dark" placeholder="Describe what you would do...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="If a medicine bottle says 'Take two tablets daily', how would you take it?" data-mr="जर औषधाच्या बाटलीवर 'रोज दोन गोळ्या घ्या' असे लिहिले असेल, तर तुम्ही त्या कशा घ्याल?">If a medicine bottle says 'Take two tablets daily', how would you take it?</label>
+                        <input type="text" name="jud_3" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="If you need ₹75 and you have ₹100, how much change will you get?" data-mr="जर तुम्हाला ₹७५ हवे असतील आणि तुमच्याकडे ₹१०० असतील, तर तुम्हाला किती सुट्टे मिळतील?">If you need ₹75 and you have ₹100, how much change will you get?</label>
+                        <input type="text" name="jud_4" class="form-control-dark" placeholder="Enter amount">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="When plans change suddenly, is it hard for you to adjust?" data-mr="अचानक योजना बदलल्यास तुम्हाला जुळवून घेणे कठीण जाते का?">When plans change suddenly, is it hard for you to adjust?</label>
+                        <input type="text" name="jud_5" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Community -->
+            <div class="test-section" id="section-4">
+                <div class="card">
+                    <div class="section-header">Community Affairs (5 questions)</div>
+                    
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you manage your appointments on your own?" data-mr="तुम्ही तुमच्या भेटीच्या वेळा स्वतः सांभाळता का?">Do you manage your appointments on your own?</label>
+                        <input type="text" name="com_1" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you go shopping by yourself?" data-mr="तुम्ही एकटे खरेदीला जाता का?">Do you go shopping by yourself?</label>
+                        <input type="text" name="com_2" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you handle your own money (payments, banking, bills)?" data-mr="तुम्ही तुमचे स्वतःचे पैसे (पेमेंट, बँकिंग, बिले) हाताळता का?">Do you handle your own money (payments, banking, bills)?</label>
+                        <input type="text" name="com_3" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you use transportation on your own?" data-mr="तुम्ही स्वतः प्रवासासाठी साधने वापरता का?">Do you use transportation on your own?</label>
+                        <input type="text" name="com_4" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you get confused in busy public places?" data-mr="गर्दीच्या सार्वजनिक ठिकाणी तुमचा गोंधळ उडतो का?">Do you get confused in busy public places?</label>
+                        <input type="text" name="com_5" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Home & Hobbies -->
+            <div class="test-section" id="section-5">
+                <div class="card">
+                    <div class="section-header">Home & Hobbies (4 questions)</div>
+                    
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you take care of small tasks at home (cooking, cleaning, organizing)?" data-mr="तुम्ही घरातील छोटी कामे (स्वयंपाक, स्वच्छता, आवरणे) करता का?">Do you take care of small tasks at home (cooking, cleaning, organizing)?</label>
+                        <input type="text" name="hom_1" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you still enjoy your hobbies? (Reading, gardening, TV, singing, games)" data-mr="तुम्हाला अजूनही तुमच्या छंदांचा आनंद मिळतो का? (वाचन, बागकाम, टीव्ही, गाणे, खेळ)">Do you still enjoy your hobbies? (Reading, gardening, TV, singing, games)</label>
+                        <input type="text" name="hom_2" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you complete tasks you start?" data-mr="तुम्ही सुरू केलेली कामे पूर्ण करता का?">Do you complete tasks you start?</label>
+                        <input type="text" name="hom_3" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you lose track of what you're doing in the middle of a task?" data-mr="कामाच्या मध्येच तुम्ही काय करत आहात याचा विसर पडतो का?">Do you lose track of what you're doing in the middle of a task?</label>
+                        <input type="text" name="hom_4" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6: Personal Care -->
+            <div class="test-section" id="section-6">
+                <div class="card">
+                    <div class="section-header">Personal Care (5 questions)</div>
+                    
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you bathe or shower without assistance?" data-mr="तुम्ही मदतीशिवाय आंघोळ करता का?">Do you bathe or shower without assistance?</label>
+                        <input type="text" name="per_1" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you dress yourself fully?" data-mr="तुम्ही स्वतःचे कपडे स्वतः घालता का?">Do you dress yourself fully?</label>
+                        <input type="text" name="per_2" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you eat meals without help?" data-mr="तुम्ही मदतीशिवाय जेवता का?">Do you eat meals without help?</label>
+                        <input type="text" name="per_3" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you need reminders to brush your teeth or comb your hair?" data-mr="दांत घासण्यासाठी किंवा केस विंचरण्यासाठी आठवण करून द्यावी लागते का?">Do you need reminders to brush your teeth or comb your hair?</label>
+                        <input type="text" name="per_4" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label bi-text" data-en="Do you ever forget to change clothes or maintain hygiene?" data-mr="तुम्ही कधी कपडे बदलण्याचे किंवा स्वच्छता पाळण्याचे विसरता का?">Do you ever forget to change clothes or maintain hygiene?</label>
+                        <input type="text" name="per_5" class="form-control-dark" placeholder="Enter your answer...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button type="button" class="btn-nav btn-prev" id="prevBtn" style="display: none;">
+                    <span class="bi-text" data-en="Previous" data-mr="मागे">Previous</span>
+                </button>
+                <div style="flex:1;"></div>
+                <button type="button" class="btn-nav btn-next" id="nextBtn">
+                    <span class="bi-text" data-en="Next" data-mr="पुढे">Next</span>
+                </button>
+                <button type="submit" class="btn-nav btn-submit" id="submitBtn" style="display: none;">
+                    <span class="bi-text" data-en="Submit Test" data-mr="पूर्ण करा">Submit Test</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Language Toggle
+        let currentLang = 'en';
+        const langToggle = document.getElementById('langToggle');
+        
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'mr' : 'en';
+            langToggle.textContent = currentLang === 'en' ? 'Switch to Marathi' : 'Switch to English';
+            
+            document.querySelectorAll('.bi-text').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+            localStorage.setItem('cdr_lang', currentLang);
+        });
+
+        if(localStorage.getItem('cdr_lang') === 'mr') {
+            langToggle.click();
+        }
+
+        const totalSections = 6;
+        let currentSection = 1;
+
+        function updateUI() {
+            document.querySelectorAll('.test-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(`section-${currentSection}`).classList.add('active');
+
+            const sectionLabel = document.getElementById('sectionLabel');
+            sectionLabel.textContent = `Section ${currentSection} of ${totalSections}`;
+
+            const progress = ((currentSection - 1) / (totalSections - 1)) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+
+            document.getElementById('prevBtn').style.display = currentSection === 1 ? 'none' : 'block';
+            if (currentSection === totalSections) {
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('submitBtn').style.display = 'block';
+            } else {
+                document.getElementById('nextBtn').style.display = 'block';
+                document.getElementById('submitBtn').style.display = 'none';
+            }
+        }
+        updateUI();
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentSection < totalSections) { currentSection++; updateUI(); }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentSection > 1) { currentSection--; updateUI(); }
+        });
+
+        document.getElementById('cdrForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const dataObj = { testId: 'CDR_SelfAssessment', userId: 'test_user', timestamp: new Date().toISOString() };
+            formData.forEach((value, key) => { dataObj[key] = value; });
+
+            try {
+                const response = await fetch('/api/submit-test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dataObj)
+                });
+                window.location.href = 'feedback.html';
+            } catch (err) {
+                console.error(err);
+                window.location.href = 'feedback.html';
+            }
+        });
+    </script>
+
+    <script>
+        (function() {
+            // Check immediately to prevent flicker if possible
+            if(localStorage.getItem('smriti_theme') === 'light') {
+                document.body.classList.add('light-theme');
+            }
+            
+            window.addEventListener('DOMContentLoaded', () => {
+                const themeBtn = document.getElementById('themeToggleBtn');
+                if(themeBtn) {
+                    if(document.body.classList.contains('light-theme')) {
+                        themeBtn.innerHTML = '🌙 Dark';
+                    }
+                    themeBtn.addEventListener('click', () => {
+                        document.body.classList.toggle('light-theme');
+                        const isLight = document.body.classList.contains('light-theme');
+                        localStorage.setItem('smriti_theme', isLight ? 'light' : 'dark');
+                        themeBtn.innerHTML = isLight ? '🌙 Dark' : '☀️ Light';
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

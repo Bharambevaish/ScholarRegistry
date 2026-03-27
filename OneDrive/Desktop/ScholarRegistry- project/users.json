@@ -5,5 +5,12 @@
     "contact": "09356892203",
     "age": "23",
     "password": "Aasha@#0010"
+  },
+  {
+    "email": "test1@gmail.com",
+    "fullname": "test1",
+    "contact": "0935689545",
+    "age": "56",
+    "password": "$2b$10$pRnTWafeslqspxKsilRzZOySfJQc6o7xtAeksNj//v4KyHn1vxIfq"
   }
 ]

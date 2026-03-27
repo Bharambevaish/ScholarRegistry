@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Description Test - ScholarRegistry SaaS</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: var(--bg-dark); color: var(--text-primary); margin: 0; font-family: var(--font-family); padding-bottom: 80px;}
+        .navbar.light-nav { background: var(--bg-card); border-bottom: 1px solid var(--glass-border); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center;}
+        .navbar.light-nav .nav-logo { color: var(--text-primary); text-decoration: none; font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 10px;}
+        
+        .test-container { max-width: 900px; margin: 40px auto; position: relative; padding: 0 20px;}
+        
+        .bilingual-toggle { background: transparent; border: 1px solid var(--accent-color); color: var(--accent-color); padding: 6px 12px; font-size: 12px; border-radius: 4px; cursor: pointer; }
+
+        .instruction-banner { background: var(--bg-card); padding: 15px 20px; border-radius: 8px; border: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; box-shadow: var(--glass-shadow);}
+        .banner-text-title { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+        .banner-text-desc { font-size: 12px; color: var(--text-secondary); }
+        .btn-instructions { background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; transition: background 0.2s;}
+        .btn-instructions:hover { background: rgba(255,255,255,0.1); }
+
+        .image-card { background: rgba(16, 30, 44, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 12px; padding: 20px; margin-bottom: 30px; box-shadow: var(--glass-shadow); }
+        
+        .image-nav { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; }
+        .image-nav span { cursor: pointer; font-size: 18px; padding: 0 10px; user-select: none;}
+        .image-nav span:hover { color: white; }
+        
+        .image-wrapper { width: 100%; border-radius: 6px; background: rgba(0,0,0,0.3); display: flex; justify-content: center; align-items: center; min-height: 450px; overflow: hidden; border: 1px solid var(--glass-border);}
+        .image-wrapper img { max-width: 100%; max-height: 500px; object-fit: contain; }
+
+        /* Fixed Bottom Control Bar */
+        .bottom-control-bar { position: fixed; bottom: 0; left: 0; width: 100%; height: 70px; background: var(--bg-card); border-top: 1px solid var(--glass-border); padding: 0 40px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-sizing: border-box; box-shadow: 0 -4px 20px rgba(0,0,0,0.2); }
+        
+        .status-container { display: flex; align-items: center; gap: 15px; width: 200px; }
+        .status-indicator { display: flex; align-items: center; gap: 8px; font-family: monospace; font-size: 16px; font-weight: 600; color: var(--text-primary); background: rgba(0,0,0,0.2); padding: 4px 10px; border-radius: 15px; border: 1px solid var(--glass-border);}
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #6b7280; }
+        .status-dot.active { background: #ef4444; animation: pulse 1s infinite; }
+        .status-text { color: #10b981; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;}
+        .status-text.recording { color: #ef4444; }
+
+        .control-buttons { display: flex; gap: 10px; flex: 1; justify-content: center;}
+        .btn-record { background: #10b981; color: white; border: none; padding: 8px 24px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;}
+        .btn-record:hover { opacity: 0.9; }
+        .btn-stop { background: rgba(255,255,255,0.1); color: var(--text-secondary); border: none; padding: 8px 24px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: not-allowed; transition: all 0.2s;}
+        
+        .btn-record.recording { display: none; }
+        .btn-stop.active { background: #ef4444; color: white; cursor: pointer; }
+        .btn-stop.active:hover { background: #dc2626; }
+
+        .action-buttons { display: flex; gap: 20px; align-items: center; justify-content: flex-end; width: 200px;}
+        .btn-cancel { color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500; cursor: pointer; border: none; background: transparent; }
+        .btn-cancel:hover { color: white; }
+        .btn-submit { background: rgba(255,255,255,0.1); color: var(--text-secondary); border: none; padding: 8px 24px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: not-allowed; transition: all 0.2s;}
+        .btn-submit.active { background: var(--accent-color); color: white; cursor: pointer; }
+        .btn-submit.active:hover { opacity: 0.9; }
+
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); } 70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+        
+    </style>
+</head>
+<body>
+
+    <nav class="navbar light-nav">
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <a href="dashboard.html" class="nav-logo">
+                <div style="width: 32px; height: 32px; background: linear-gradient(135deg, #4da1ff, var(--accent-color)); color: white; display: flex; justify-content: center; align-items: center; border-radius: 6px; font-size: 16px;">स्</div>
+                <span class="bi-text" data-en="Image Description Test" data-mr="चित्र वर्णन चाचणी">Image Description Test</span>
+            </a>
+        </div>
+        
+        
+        <button class="bilingual-toggle" id="langToggle">मराठी</button>
+    </nav>
+
+    <div class="test-container">
+        
+        <div class="instruction-banner">
+            <div>
+                <div class="banner-text-title bi-text" data-en="Image Description" data-mr="चित्र वर्णन">Image Description</div>
+                <div class="banner-text-desc bi-text" data-en="Look at the image and describe what you see in detail for 1 minute" data-mr="चित्राकडे बघा आणि १ मिनिटासाठी सविस्तर वर्णन करा.">Look at the image and describe what you see in detail for 1 minute</div>
+            </div>
+            <button class="btn-instructions bi-text" data-en="Show Instructions" data-mr="सूचना दाखवा">Show Instructions</button>
+        </div>
+
+        <div class="image-card">
+            <div class="image-nav">
+                <span>&lsaquo;</span>
+                <div style="text-align: center;">Image 1 / 5</div>
+                <span>&rsaquo;</span>
+            </div>
+
+            <div class="image-wrapper">
+                <svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="600" height="400" fill="transparent"/>
+                    <text x="50%" y="50%" font-family="Arial" font-size="20" fill="#9ca3af" text-anchor="middle" dominant-baseline="middle">
+                        Prompt 1
+                    </text>
+                </svg>
+            </div>
+            
+            <form id="imageDescForm" style="display:none;">
+                <input type="hidden" name="audio_recorded" id="audioRecorded" value="false">
+                <input type="hidden" name="testId" value="Image Description">
+            </form>
+        </div>
+    </div>
+
+    <!-- Fixed Bottom Bar -->
+    <div class="bottom-control-bar">
+        <div class="status-container">
+            <div class="status-indicator">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="timerDisplay">0:00</span>
+            </div>
+            <div class="status-text" id="statusText">READY</div>
+        </div>
+        
+        <div class="control-buttons">
+            <button class="btn-record bi-text" id="recordBtn" data-en="Record" data-mr="रेकॉर्ड करा">Record</button>
+            <button class="btn-stop bi-text" id="stopBtn" data-en="Stop" data-mr="थांबवा" disabled>Stop</button>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="btn-cancel bi-text" id="cancelBtn" data-en="Cancel" data-mr="रद्द करा">Cancel</button>
+            <button class="btn-submit bi-text" id="submitBtn" data-en="Submit" data-mr="जमा करा" disabled>Submit</button>
+        </div>
+    </div>
+
+    <script>
+        // Language Toggle
+        let currentLang = 'en';
+        const langToggle = document.getElementById('langToggle');
+        
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'mr' : 'en';
+            langToggle.textContent = currentLang === 'en' ? 'English' : 'मराठी';
+            
+            document.querySelectorAll('.bi-text').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+            localStorage.setItem('img_lang', currentLang);
+        });
+
+        if(localStorage.getItem('img_lang') === 'mr') {
+            langToggle.click();
+        }
+
+        // Recording Logic
+        const recordBtn = document.getElementById('recordBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const statusText = document.getElementById('statusText');
+        const statusDot = document.getElementById('statusDot');
+        
+        let timeLeft = 60;
+        let elapsed = 0;
+        let timerInterval;
+        let recordingState = 'ready'; // ready, recording, done
+
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        recordBtn.addEventListener('click', () => {
+            if (recordingState === 'ready') {
+                startRecording();
+            }
+        });
+
+        stopBtn.addEventListener('click', () => {
+            if (recordingState === 'recording') {
+                finishRecording();
+            }
+        });
+
+        cancelBtn.addEventListener('click', () => {
+            if (confirm("Are you sure you want to cancel? Your recording will be lost.")) {
+                resetRecording();
+            }
+        });
+
+        submitBtn.addEventListener('click', async () => {
+            if (recordingState !== 'done') return;
+            
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+
+            const dataObj = {
+                testId: 'ImageDescription',
+                userId: 'test_user',
+                timestamp: new Date().toISOString(),
+                audioRecorded: true,
+                duration: elapsed
+            };
+
+            try {
+                const response = await fetch('/api/submit-test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dataObj)
+                });
+                window.location.href = 'feedback.html';
+            } catch (err) {
+                console.error(err);
+                window.location.href = 'feedback.html';
+            }
+        });
+
+        function startRecording() {
+            recordingState = 'recording';
+            recordBtn.classList.add('recording');
+            
+            stopBtn.disabled = false;
+            stopBtn.classList.add('active');
+            
+            statusDot.classList.add('active');
+            statusText.textContent = 'RECORDING';
+            statusText.classList.add('recording');
+            
+            elapsed = 0;
+            timerDisplay.textContent = formatTime(elapsed);
+            
+            timerInterval = setInterval(() => {
+                elapsed++;
+                timerDisplay.textContent = formatTime(elapsed);
+                
+                if (elapsed >= timeLeft) {
+                    finishRecording();
+                }
+            }, 1000);
+        }
+
+        function finishRecording() {
+            clearInterval(timerInterval);
+            recordingState = 'done';
+            
+            stopBtn.disabled = true;
+            stopBtn.classList.remove('active');
+            
+            statusDot.classList.remove('active');
+            statusDot.style.background = '#10b981'; // green when done
+            statusText.textContent = 'COMPLETE';
+            statusText.classList.remove('recording');
+            
+            submitBtn.disabled = false;
+            submitBtn.classList.add('active');
+            document.getElementById('audioRecorded').value = 'true';
+        }
+
+        function resetRecording() {
+            clearInterval(timerInterval);
+            recordingState = 'ready';
+            
+            recordBtn.classList.remove('recording');
+            
+            stopBtn.disabled = true;
+            stopBtn.classList.remove('active');
+            
+            submitBtn.disabled = true;
+            submitBtn.classList.remove('active');
+            
+            statusDot.classList.remove('active');
+            statusDot.style.background = '#6b7280';
+            statusText.textContent = 'READY';
+            statusText.classList.remove('recording');
+            
+            elapsed = 0;
+            timerDisplay.textContent = '0:00';
+            document.getElementById('audioRecorded').value = 'false';
+        }
+    </script>
+
+    <script>
+        (function() {
+            // Check immediately to prevent flicker if possible
+            if(localStorage.getItem('smriti_theme') === 'light') {
+                document.body.classList.add('light-theme');
+            }
+            
+            window.addEventListener('DOMContentLoaded', () => {
+                const themeBtn = document.getElementById('themeToggleBtn');
+                if(themeBtn) {
+                    if(document.body.classList.contains('light-theme')) {
+                        themeBtn.innerHTML = '🌙 Dark';
+                    }
+                    themeBtn.addEventListener('click', () => {
+                        document.body.classList.toggle('light-theme');
+                        const isLight = document.body.classList.contains('light-theme');
+                        localStorage.setItem('smriti_theme', isLight ? 'light' : 'dark');
+                        themeBtn.innerHTML = isLight ? '🌙 Dark' : '☀️ Light';
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
