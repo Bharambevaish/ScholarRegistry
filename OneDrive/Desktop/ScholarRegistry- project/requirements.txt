@@ -1,0 +1,9 @@
+# Since this project has a Node.js backend (server.js), 
+# you should install these dependencies using npm.
+#
+# Command to install all dependencies from package.json:
+#   npm install
+#
+# List of current dependencies:
+express
+bcryptjs
